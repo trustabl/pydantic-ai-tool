@@ -18,5 +18,5 @@ __all__ = [
     'summarize_scan',
 ]
 
-ENGINE_VERSION = '0.1.17'
+ENGINE_VERSION = '0.1.18'
 """Scanner release this package is pinned to. Kept in step with `[tool.trustabl]`."""
