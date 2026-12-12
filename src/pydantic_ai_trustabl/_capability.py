@@ -20,7 +20,7 @@ _SCAN_INSTRUCTIONS = (
     'changing anything, then fix confirmed issues one at a time.'
 )
 
-_ENGINE_VERSION = '0.1.18'
+_ENGINE_VERSION = 'latest'
 
 
 @dataclass
@@ -47,7 +47,7 @@ class Trustabl(AbstractCapability[AgentDepsT]):
     ```
 
     The scanner is resolved from the workspace's PATH when present; otherwise the
-    pinned release is downloaded and verified against the release's
+    latest release (or the one `engine_version` pins) is downloaded and verified against the release's
     `checksums.txt` before anything is executed.
     """
 
@@ -57,8 +57,10 @@ class Trustabl(AbstractCapability[AgentDepsT]):
     engine_version: str = _ENGINE_VERSION
     """Scanner release to download when none is on the workspace's PATH.
 
-    Pinned rather than tracking latest, so checksum verification stays meaningful
-    and a bad scanner release cannot reach every user at once."""
+    `'latest'` resolves the newest release at run time, so a new scanner release
+    reaches users without a package update. Set an exact version, such as
+    `'0.1.19'`, to hold one release. Either way the download is checked against
+    the release's `checksums.txt` before anything runs."""
 
     severity_floor: str = 'medium'
     """Lowest severity to return. Counts still cover every production finding."""

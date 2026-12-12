@@ -24,12 +24,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Refuse to publish against an engine release with no checksums
+      - name: Refuse to publish while the latest engine release has no checksums
         run: |
           python - <<'PY'
-          import tomllib, urllib.request, urllib.error, sys
-          with open('pyproject.toml','rb') as f:
-              version = tomllib.load(f)['tool']['trustabl']['engine-version']
+          import re, urllib.request, urllib.error, sys
+          latest = urllib.request.urlopen(
+              'https://github.com/trustabl/agent-reliability-analyzer/releases/latest', timeout=30).geturl()
+          version = re.search(r'/releases/tag/v?([^/?#]+)', latest).group(1)
           url = f'https://github.com/trustabl/agent-reliability-analyzer/releases/download/v{version}/checksums.txt'
           try:
               urllib.request.urlopen(url, timeout=30)

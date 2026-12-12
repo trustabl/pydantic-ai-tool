@@ -65,7 +65,7 @@ Two details worth knowing:
 | Option | Default | What it does |
 |---|---|---|
 | `command` | `None` | Binary name or path. `None` resolves it automatically |
-| `engine_version` | `0.1.18` | Scanner release to download when none is on PATH |
+| `engine_version` | `latest` | Scanner release to download when none is on PATH. `latest` resolves the newest release at run time; an exact version such as `0.1.19` pins it |
 | `severity_floor` | `medium` | Lowest severity returned. Counts ignore the floor |
 | `max_findings` | `50` | Cap on returned findings, worst first |
 | `timeout` | `600.0` | Seconds allowed for one scan |
@@ -74,14 +74,17 @@ Two details worth knowing:
 ## How the scanner is found
 
 1. If `trustabl` is on the workspace's PATH, that is used.
-2. Otherwise the pinned release is downloaded and its SHA-256 checked against
+2. Otherwise the latest release (or the one `engine_version` pins) is downloaded and its SHA-256 checked against
    the release's `checksums.txt`. **Nothing is executed before the checksum
    matches.**
 3. A host download is invisible to a sandbox, so the capability confirms the
    workspace can see the binary and otherwise raises with install instructions.
 
-The version is pinned rather than tracking latest, so checksum verification stays
-meaningful and a bad scanner release cannot reach every user at once.
+By default the newest scanner release is used, read from GitHub's
+`/releases/latest` redirect at run time (pre-releases are never picked), so new
+rules and fixes arrive without a package update. Each release is cached by version.
+To hold one release, for reproducible runs or an offline machine, pin it:
+`Trustabl(engine_version='0.1.19')`.
 
 ## Privacy
 

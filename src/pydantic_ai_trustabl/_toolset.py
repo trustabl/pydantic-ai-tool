@@ -182,7 +182,7 @@ def _raise_tool_failure(error: WorkspaceError) -> None:
 
 _INSTALL_HINT = (
     'The Trustabl scanner is not available in this workspace.\n'
-    'The pinned scanner was downloaded and verified on the host, but this workspace '
+    'The scanner was downloaded and verified on the host, but this workspace '
     'cannot see that path, which is normal for a sandbox.\n'
     'Install it inside the workspace instead:\n'
     '    brew install trustabl/tap/trustabl\n'
@@ -226,8 +226,8 @@ class TrustablToolset(FunctionToolset[AgentDepsT]):
     async def _resolve_command(self, ctx: RunContext[AgentDepsT]) -> str:
         """Find a scanner the workspace can actually execute.
 
-        Prefers one already on the workspace's PATH. Falls back to the pinned
-        release, downloaded and checksum-verified on the host, but only after
+        Prefers one already on the workspace's PATH. Falls back to the latest
+        (or pinned) release, downloaded and checksum-verified on the host, but only after
         confirming the workspace can see that path -- a host download is
         invisible to a sandbox.
         """
